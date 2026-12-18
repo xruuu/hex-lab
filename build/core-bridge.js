@@ -1,19 +1,19 @@
 (()=>{
  const byId=id=>document.getElementById(id);
  function snapshot(){const p=profile(),live=window.HexTelemetry.snapshot();return {profile:clone(p),profiles:project.profiles.map((p,i)=>({name:p.name,index:i})),current,selected,catalog:catalog.map(a=>({...a,capability:bindingCapability(a)})),macros:clone(project.macros),plan:window.hex16UnifiedTest.plan(current),...live,operation:window.hex16UnifiedTest.operationStatus(),onboarding:!byId('psfOnboarding').classList.contains('hidden'),status:byId('globalStatus').textContent};}
- const changed=(id,value)=>{const el=byId(id);if(!el)throw Error('Control no disponible: '+id);if(el.type==='checkbox')el.checked=!!value;else el.value=String(value);el.dispatchEvent(new Event('change',{bubbles:true}));};
+ const changed=(id,value)=>{const el=byId(id);if(!el)throw Error('Control unavailable: '+id);if(el.type==='checkbox')el.checked=!!value;else el.value=String(value);el.dispatchEvent(new Event('change',{bubbles:true}));};
  window.HexCore={snapshot,
- selectProfile(i){if(window.hex16UnifiedTest.operationStatus().busy)throw Error('Espera a que termine la transmisión antes de cambiar de perfil');if(!Number.isInteger(i)||i<0||i>=5)throw Error('Perfil no válido');byId('profileTabs').children[i].click();return snapshot()},
- selectButton(i){if(!Number.isInteger(i)||i<0||i>15)throw Error('Botón no válido');selected=i;renderButtons();renderSelected();return snapshot()},
+ selectProfile(i){if(window.hex16UnifiedTest.operationStatus().busy)throw Error('Wait for the transfer to finish before switching profiles');if(!Number.isInteger(i)||i<0||i>=5)throw Error('Invalid profile');byId('profileTabs').children[i].click();return snapshot()},
+ selectButton(i){if(!Number.isInteger(i)||i<0||i>15)throw Error('Invalid button');selected=i;renderButtons();renderSelected();return snapshot()},
  assign(a){const c=bindingCapability(a);if(!['known','experimental'].includes(c.status))throw Error(c.reason);mutate(()=>{profile().buttons[selected]=clone(a)});return c},
  describe:a=>describe(a),
- dpi(i,n){if(!Number.isInteger(n)||n<100||n>24000||n%100)throw Error('DPI: 100–24000, en pasos de 100');const el=byId('dpiRows').querySelectorAll('input[type=number]')[i];el.value=n;el.dispatchEvent(new Event('change',{bubbles:true}));},
+ dpi(i,n){if(!Number.isInteger(n)||n<100||n>24000||n%100)throw Error('DPI: 100–24,000 in steps of 100');const el=byId('dpiRows').querySelectorAll('input[type=number]')[i];el.value=n;el.dispatchEvent(new Event('change',{bubbles:true}));},
  enabled(i,v){const el=byId('dpiRows').querySelectorAll('input[type=checkbox]')[i];el.checked=v;el.dispatchEvent(new Event('change',{bubbles:true}));},
  activeDpi:i=>changed('activeDpi',i),
  field:(id,v)=>changed(id,v),
  rename:name=>changed('profileName',name),
  lightingOptions:()=>[...byId('lightingEffect').options].map(o=>({value:o.value,label:o.textContent})),
- color(i,c){if(!/^#[0-9a-f]{6}$/i.test(c))throw Error('Color no válido');window.hex16PaletteAPI.set(i,c)},
+ color(i,c){if(!/^#[0-9a-f]{6}$/i.test(c))throw Error('Invalid color');window.hex16PaletteAPI.set(i,c)},
  connect(){byId('homeConnect').click();setTimeout(()=>window.HexTelemetry.scan(),100)},
  applyChanges:(includeMacros=false,automatic=false)=>window.hex16UnifiedTest.sendChanged({includeMacros,automatic}),
  startCapture:()=>window.HexTelemetry.startCapture(),

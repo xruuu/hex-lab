@@ -22,16 +22,14 @@ Click a button on the mouse diagram to choose what it does. In a strategy game, 
 
 ## Getting started
 
-The interface is in Spanish. The steps below include the labels you’ll see on screen.
-
 1. Open [Hex Lab](https://xruuu.github.io/hex-lab/) in **Chrome or Edge on desktop**.
-2. Select **Continuar local** to explore the editor without a mouse, or **Importar perfiles** to import existing profiles.
-3. Select **Conectar ratón** and grant access to your mouse when prompted. Check the sidebar for connection status and battery level.
+2. Select **Continue locally** to explore the editor without a mouse, or **Import profiles** to import existing profiles.
+3. Select **Connect mouse** and grant access to your mouse when prompted. Check the sidebar for connection status and battery level.
 
 > [!IMPORTANT]
-> While your mouse is connected, supported settings apply automatically as you edit them. To send macros to the mouse, select **Aplicar macros**. Opening Hex Lab, reconnecting the mouse, or selecting a local profile leaves pending changes unsent.
+> While your mouse is connected, supported settings apply automatically as you edit them. To send macros to the mouse, select **Apply macros**. Opening Hex Lab, reconnecting the mouse, or selecting a local profile leaves pending changes unsent.
 
-Your profiles stay in your browser. Before switching computers, browsers, or site addresses, export a backup from **Perfiles** and import it in the new location.
+Your profiles stay in your browser. Before switching computers, browsers, or site addresses, export a backup from **Profiles** and import it in the new location.
 
 ## Compatibility
 
